@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Chat UI</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  background:#e5ddd5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.chat-app{
+  width:360px;
+  height:640px;
+  background:#ece5dd;
+  display:flex;
+  flex-direction:column;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.chat-header{
+  background:#075e54;
+  color:white;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.avatar{
+  width:40px;
+  height:40px;
+  background:#25d366;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+}
+
+.chat-header h4{
+  font-size:16px;
+}
+
+/* CHAT BODY */
+.chat-body{
+  flex:1;
+  padding:15px;
+  overflow-y:auto;
+  background-image:url("https://i.imgur.com/6Iej2c3.png");
+}
+
+.message{
+  max-width:75%;
+  padding:10px 12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.sent{
+  background:#dcf8c6;
+  margin-left:auto;
+  border-bottom-right-radius:0;
+}
+
+.received{
+  background:#fff;
+  margin-right:auto;
+  border-bottom-left-radius:0;
+}
+
+.time{
+  font-size:11px;
+  color:#555;
+  text-align:right;
+  margin-top:4px;
+}
+
+/* FOOTER */
+.chat-footer{
+  display:flex;
+  padding:10px;
+  background:#f0f0f0;
+}
+
+.chat-footer input{
+  flex:1;
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+}
+
+.chat-footer button{
+  margin-left:10px;
+  background:#25d366;
+  border:none;
+  color:white;
+  padding:0 16px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-app">
+
+  <!-- HEADER -->
+  <div class="chat-header">
+    <div class="avatar">D</div>
+    <h4>Dinesh</h4>
+  </div>
+
+  <!-- CHAT BODY -->
+  <div class="chat-body" id="chatBody">
+    <div class="message received">
+      Hi 👋
+      <div class="time">10:00</div>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="chat-footer">
+    <input type="text" id="messageInput" placeholder="Type a message">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+</div>
+
+<script>
+const replies = [
+  "Okay 👍",
+  "Nice 😄",
+  "Got it!",
+  "Hmm 🤔",
+  "Tell me more",
+  "Sounds good 🔥",
+  "Haha 😂",
+  "Alright!"
+];
+
+function sendMessage(){
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
+  if(text === "") return;
+
+  const chatBody = document.getElementById("chatBody");
+
+  // USER MESSAGE
+  const userMsg = document.createElement("div");
+  userMsg.className = "message sent";
+  userMsg.innerHTML = `
+    ${text}
+    <div class="time">${getTime()}</div>
+  `;
+  chatBody.appendChild(userMsg);
+
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  // RANDOM AUTO REPLY
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "message received";
+    botMsg.innerHTML = `
+      ${replies[Math.floor(Math.random() * replies.length)]}
+      <div class="time">${getTime()}</div>
+    `;
+    chatBody.appendChild(botMsg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }, 900);
+}
+
+function getTime(){
+  return new Date().toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+</script>
+
+</body>
+</html>
